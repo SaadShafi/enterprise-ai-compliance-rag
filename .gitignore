@@ -26,3 +26,6 @@ site/
 data/raw/
 models/*.onnx
 mlruns/
+/python/data/
+/python/models/
+/python/metrics.json
