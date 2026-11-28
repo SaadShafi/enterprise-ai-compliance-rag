@@ -14,9 +14,7 @@ Both services ship as small, non-root container images. Any container platform w
 
 Keep the Python service on a private network. Only the Java service should be public.
 
-## Extend: this project's roadmap
-
-See the [roadmap](../roadmap.md) for the milestones from this starter to v1.0, including:
+## Target production stack
 
 - Spring AI
 - PostgreSQL + pgvector

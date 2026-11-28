@@ -113,7 +113,7 @@ pip install mkdocs-material && mkdocs serve   # http://localhost:8000
 ```text
 java/      Spring Boot service (domain, application, adapter, config)
 python/    FastAPI model service (domain, application, adapters)
-docs/      Tutorial, system design, ADRs, threat model, model card, roadmap
+docs/      Tutorial, system design, ADRs, threat model, model card
 .github/   CI (Java, Python, CodeQL, docs, dependency review), Dependabot, templates
 ```
 

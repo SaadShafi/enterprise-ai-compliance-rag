@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * Audit adapter writing structured log lines with masked identifiers.
- * Roadmap: replace with an append-only event store (Event Sourcing + Outbox).
+ * Swap in an append-only event store (Event Sourcing + Outbox) for production audit trails.
  */
 @Component
 public class LoggingAuditAdapter implements AuditPort {

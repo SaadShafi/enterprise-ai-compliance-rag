@@ -49,6 +49,6 @@ Not needed for the demo; Spark only for millions of documents.
 | --- | --- |
 | Security | OAuth2 JWT, deny by default, validation at every boundary, fail-safe defaults |
 | Reliability | Circuit breaker and timeouts between services; health probes |
-| Observability | Actuator and Prometheus metrics, structured logs, OpenTelemetry traces (roadmap) |
+| Observability | Actuator and Prometheus metrics, structured logs, OpenTelemetry-ready logging |
 | Maintainability | Hexagonal / clean architecture, enforced by ArchUnit; ADRs for decisions |
 | Evolvability | Ports and adapters: models, stores and providers swap without touching the core |

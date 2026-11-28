@@ -6,10 +6,10 @@ data (may contain personal data), model artifacts, credentials and the audit tra
 | Threat (STRIDE) | Example | Mitigation |
 | --- | --- | --- |
 | Spoofing | Caller forges identity | OAuth2 JWT validated against the issuer; service token between Java and Python |
-| Tampering | Modified request or model artifact | TLS in transit; input validation; signed, checksummed model artifacts (roadmap) |
+| Tampering | Modified request or model artifact | TLS in transit; input validation; checksummed model artifacts |
 | Repudiation | "I never made that decision" | Audit record per decision with model version and masked subject |
 | Information disclosure | Personal data in logs or errors | Masking in logs; no stack traces or internal messages in responses |
-| Denial of service | Huge payloads, slow model | Body and feature limits; timeouts; circuit breaker; rate limiting (roadmap) |
+| Denial of service | Huge payloads, slow model | Body and feature limits; timeouts; circuit breaker; rate limiting at the ingress |
 | Elevation of privilege | Calling the API without the right scope | Scope-based authorisation, deny by default, ArchUnit-enforced layering |
 
 ## Project-specific risks
