@@ -1,0 +1,28 @@
+# Java / Gradle
+java/build/
+java/.gradle/
+*.class
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+# Docs
+site/
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+# Secrets and data
+.env
+*.pem
+*.key
+data/raw/
+models/*.onnx
+mlruns/

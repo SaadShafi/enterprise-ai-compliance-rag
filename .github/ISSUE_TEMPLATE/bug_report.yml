@@ -1,0 +1,26 @@
+name: Bug report
+description: Something is not working as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include steps to reproduce, expected and actual behaviour.
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options: [Java service, Python model service, Documentation, CI / tooling]
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Java and Python versions, commit SHA.
+  - type: markdown
+    attributes:
+      value: "**Security issues:** do not report them here. See SECURITY.md."

@@ -1,0 +1,47 @@
+site_name: "Banking Policy and Compliance Assistant (RAG)"
+site_description: "Permission-aware RAG over banking regulations and internal policies, with citations, hybrid search, re-ranking and RAGAS evaluation."
+site_author: Muhammad Saad Shafi
+repo_url: https://github.com/SaadShafi/enterprise-ai-compliance-rag
+repo_name: SaadShafi/enterprise-ai-compliance-rag
+copyright: "Copyright 2026 Muhammad Saad Shafi - Apache-2.0"
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.footer
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Tutorial:
+      - 1. Setup: tutorial/01-setup.md
+      - 2. Architecture walkthrough: tutorial/02-architecture.md
+      - 3. Python model service: tutorial/03-python-model-service.md
+      - 4. Java enterprise service: tutorial/04-java-service.md
+      - 5. Security: tutorial/05-security.md
+      - 6. Run, deploy and extend: tutorial/06-deploy-and-extend.md
+  - Architecture:
+      - System design: architecture/system-design.md
+      - Decision records: adr/index.md
+  - Security:
+      - Threat model: security/threat-model.md
+  - Features and API: features.md
+  - Model card: model-card.md
+  - Next steps: roadmap.md

@@ -1,0 +1,29 @@
+name: enterprise-ai-compliance-rag
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: ["start-dev", "--http-port=8180"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:?set in .env}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?set in .env}
+    ports: ["8180:8180"]
+
+  ml-service:
+    build: ./python
+    environment:
+      ML_SERVICE_TOKEN: ${ML_SERVICE_TOKEN:?set in .env}
+      ML_ENVIRONMENT: ${ML_ENVIRONMENT:-prod}
+    expose: ["8000"]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+
+  api:
+    build: ./java
+    depends_on: [ml-service, keycloak]
+    environment:
+      ML_SERVICE_URL: http://ml-service:8000
+      ML_SERVICE_TOKEN: ${ML_SERVICE_TOKEN:?set in .env}
+      OIDC_ISSUER_URI: ${OIDC_ISSUER_URI:-http://keycloak:8180/realms/enterprise-ai}
+    ports: ["8080:8080"]
+    security_opt: ["no-new-privileges:true"]
