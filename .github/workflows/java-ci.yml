@@ -6,6 +6,7 @@ on:
     paths: ["java/**", ".github/workflows/java-ci.yml"]
   pull_request:
     paths: ["java/**", ".github/workflows/java-ci.yml"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,7 +29,8 @@ jobs:
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
       - name: Build, test and check architecture rules
-        run: ./gradlew build --no-daemon
+        # one retry absorbs transient Maven Central rate limiting (HTTP 429)
+        run: ./gradlew build --no-daemon || (sleep 60 && ./gradlew build --no-daemon)
       - name: Upload test and coverage reports
         if: always()
         uses: actions/upload-artifact@v4
